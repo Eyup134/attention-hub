@@ -8,8 +8,9 @@
 local ENDPOINT = "https://attention-hub.murhusey0.workers.dev"
 -- Both lead to the same /getkey page; work.ink is usually faster than Linkvertise.
 local LINK_WORKINK = "https://work.ink/3eoS/attention-hub"
-local LINK_LINKVERTISE = "https://link-hub.net/11240700/FfYlxyRas60l"
-local LINK_LOOTLABS = "https://loot-link.com/s?z5ctN7Vh"
+-- Bypass-protected links (third-party key gate in front of Linkvertise / LootLabs)
+local LINK_LINKVERTISE = "https://kys.linkvertise.lol/DTOM/19894c5d-0bed-47c1-a038-e5c02a3e7e5a#Dashboard"
+local LINK_LOOTLABS = "https://kys.linkvertise.lol/DTOM/e38050b5-970c-49b9-9fd1-848a1b893165#Dashboard"
 
 -- Branding (your uploaded image asset ids)
 local LOGO = "rbxassetid://140493008583594"
