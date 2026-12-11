@@ -6,7 +6,9 @@
 ]]
 
 local ENDPOINT = "https://attention-hub.murhusey0.workers.dev"
-local GETKEY_LINK = "https://link-hub.net/11240700/FfYlxyRas60l"  -- Linkvertise ad-gated 12h key
+-- Both lead to the same /getkey page; work.ink is usually faster than Linkvertise.
+local LINK_WORKINK = "https://work.ink/3eoS/attention-hub"
+local LINK_LINKVERTISE = "https://link-hub.net/11240700/FfYlxyRas60l"
 
 -- Branding (your uploaded image asset ids)
 local LOGO = "rbxassetid://140493008583594"
@@ -117,22 +119,36 @@ status.BackgroundTransparency = 1; status.Position = UDim2.new(0, 0, 0, 184); st
 status.Font = Enum.Font.Gotham; status.TextSize = 13; status.TextColor3 = Color3.fromRGB(180, 180, 190)
 status.Text = ""; status.Parent = box
 
-local function mkBtn(text, y, color)
+-- w: X scale width, xoff: X offset (for side-by-side buttons)
+local function mkBtn(text, y, color, w, xoff, textSize)
 	local b = Instance.new("TextButton")
-	b.AnchorPoint = Vector2.new(0.5, 0); b.Position = UDim2.new(0.5, 0, 0, y); b.Size = UDim2.new(1, -40, 0, 40)
+	b.Position = UDim2.new(0, xoff, 0, y); b.Size = UDim2.new(w, 0, 0, 36)
 	b.BackgroundColor3 = color; b.BorderSizePixel = 0; b.AutoButtonColor = true
-	b.Font = Enum.Font.GothamBold; b.TextSize = 15; b.TextColor3 = Color3.new(1, 1, 1); b.Text = text; b.Parent = box
+	b.Font = Enum.Font.GothamBold; b.TextSize = textSize or 15; b.TextColor3 = Color3.new(1, 1, 1); b.Text = text; b.Parent = box
 	local cc = Instance.new("UICorner"); cc.CornerRadius = UDim.new(0, 8); cc.Parent = b
 	return b
 end
 
-local getBtn = mkBtn("Get Key (12h free)", 212, Color3.fromRGB(42, 42, 50))
-local loadBtn = mkBtn("Load", 260, ACCENT)
+-- Two "Get Key" buttons side by side: work.ink (recommended) and Linkvertise
+local keyLbl = Instance.new("TextLabel")
+keyLbl.BackgroundTransparency = 1; keyLbl.Position = UDim2.new(0, 20, 0, 206); keyLbl.Size = UDim2.new(1, -40, 0, 14)
+keyLbl.Font = Enum.Font.Gotham; keyLbl.TextSize = 11; keyLbl.TextColor3 = Color3.fromRGB(150, 150, 160)
+keyLbl.TextXAlignment = Enum.TextXAlignment.Left; keyLbl.Text = "Get a free 12h key:"; keyLbl.Parent = box
 
-getBtn.Activated:Connect(function()
-	if setclipboard then pcall(setclipboard, GETKEY_LINK) end
+local workBtn = mkBtn("work.ink (fast)", 222, Color3.fromRGB(60, 120, 90), 0.5, 20, 13)
+local lvBtn = mkBtn("Linkvertise", 222, Color3.fromRGB(42, 42, 50), 0.5, 0, 13)
+lvBtn.Position = UDim2.new(0.5, 0, 0, 222); lvBtn.Size = UDim2.new(0.5, -20, 0, 36)
+workBtn.Size = UDim2.new(0.5, -20, 0, 36)
+
+local loadBtn = mkBtn("Load", 266, ACCENT, 1, 20, 15)
+loadBtn.Size = UDim2.new(1, -40, 0, 40)
+
+local function copyLink(link)
+	if setclipboard then pcall(setclipboard, link) end
 	status.Text = "Key link copied - open it in your browser."
-end)
+end
+workBtn.Activated:Connect(function() copyLink(LINK_WORKINK) end)
+lvBtn.Activated:Connect(function() copyLink(LINK_LINKVERTISE) end)
 
 local busy = false
 loadBtn.Activated:Connect(function()
