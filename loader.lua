@@ -9,6 +9,7 @@ local ENDPOINT = "https://attention-hub.murhusey0.workers.dev"
 -- Both lead to the same /getkey page; work.ink is usually faster than Linkvertise.
 local LINK_WORKINK = "https://work.ink/3eoS/attention-hub"
 local LINK_LINKVERTISE = "https://link-hub.net/11240700/FfYlxyRas60l"
+local LINK_LOOTLABS = "https://loot-link.com/s?z5ctN7Vh"
 
 -- Branding (your uploaded image asset ids)
 local LOGO = "rbxassetid://140493008583594"
@@ -92,7 +93,7 @@ shade.BackgroundTransparency = 0.4; shade.BorderSizePixel = 0; shade.Parent = gu
 
 local box = Instance.new("Frame")
 box.AnchorPoint = Vector2.new(0.5, 0.5); box.Position = UDim2.fromScale(0.5, 0.5)
-box.Size = UDim2.fromOffset(340, 320); box.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
+box.Size = UDim2.fromOffset(340, 352); box.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
 box.BorderSizePixel = 0; box.Parent = gui
 local bc = Instance.new("UICorner"); bc.CornerRadius = UDim.new(0, 14); bc.Parent = box
 local bs = Instance.new("UIStroke"); bs.Color = ACCENT; bs.Thickness = 1.5; bs.Transparency = 0.3; bs.Parent = box
@@ -129,18 +130,21 @@ local function mkBtn(text, y, color, w, xoff, textSize)
 	return b
 end
 
--- Two "Get Key" buttons side by side: work.ink (recommended) and Linkvertise
+-- "Get Key" buttons: work.ink full width (recommended), then Linkvertise + LootLabs
 local keyLbl = Instance.new("TextLabel")
-keyLbl.BackgroundTransparency = 1; keyLbl.Position = UDim2.new(0, 20, 0, 206); keyLbl.Size = UDim2.new(1, -40, 0, 14)
+keyLbl.BackgroundTransparency = 1; keyLbl.Position = UDim2.new(0, 20, 0, 204); keyLbl.Size = UDim2.new(1, -40, 0, 14)
 keyLbl.Font = Enum.Font.Gotham; keyLbl.TextSize = 11; keyLbl.TextColor3 = Color3.fromRGB(150, 150, 160)
 keyLbl.TextXAlignment = Enum.TextXAlignment.Left; keyLbl.Text = "Get a free 12h key:"; keyLbl.Parent = box
 
-local workBtn = mkBtn("work.ink (fast)", 222, Color3.fromRGB(60, 120, 90), 0.5, 20, 13)
-local lvBtn = mkBtn("Linkvertise", 222, Color3.fromRGB(42, 42, 50), 0.5, 0, 13)
-lvBtn.Position = UDim2.new(0.5, 0, 0, 222); lvBtn.Size = UDim2.new(0.5, -20, 0, 36)
-workBtn.Size = UDim2.new(0.5, -20, 0, 36)
+local workBtn = mkBtn("work.ink  (fastest)", 220, Color3.fromRGB(60, 120, 90), 1, 20, 14)
+workBtn.Size = UDim2.new(1, -40, 0, 32)
 
-local loadBtn = mkBtn("Load", 266, ACCENT, 1, 20, 15)
+local lvBtn = mkBtn("Linkvertise", 258, Color3.fromRGB(42, 42, 50), 0.5, 20, 12)
+lvBtn.Size = UDim2.new(0.5, -22, 0, 32)
+local lootBtn = mkBtn("LootLabs", 258, Color3.fromRGB(42, 42, 50), 0.5, 0, 12)
+lootBtn.Position = UDim2.new(0.5, 2, 0, 258); lootBtn.Size = UDim2.new(0.5, -22, 0, 32)
+
+local loadBtn = mkBtn("Load", 298, ACCENT, 1, 20, 15)
 loadBtn.Size = UDim2.new(1, -40, 0, 40)
 
 local function copyLink(link)
@@ -149,6 +153,7 @@ local function copyLink(link)
 end
 workBtn.Activated:Connect(function() copyLink(LINK_WORKINK) end)
 lvBtn.Activated:Connect(function() copyLink(LINK_LINKVERTISE) end)
+lootBtn.Activated:Connect(function() copyLink(LINK_LOOTLABS) end)
 
 local busy = false
 loadBtn.Activated:Connect(function()
